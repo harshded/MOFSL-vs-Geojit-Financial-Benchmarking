@@ -3,10 +3,11 @@
 > **Executive Equity Research, Financial Ratio Modeling & Interactive Market-Cycle Stress-Test Terminal**  
 > **Primary Institutional Data Sources:** **CMIE ProwessIQ**, **CMIE Industry Outlook**, **CMIE Economic Outlook**, **CMIE Consumer Pyramids**, MOFSL & Geojit Annual Reports (FY2017–FY2024), and SEBI / AMFI public disclosures.
 
-[![Live Interactive App](https://img.shields.io/badge/Streamlit-Live%20Benchmarking%20Terminal-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io/) *(Update with deployed Streamlit Community Cloud URL)*
+[![Live Interactive App](https://img.shields.io/badge/Streamlit-Live%20Benchmarking%20Terminal-FF4B4B?logo=streamlit&logoColor=white)](https://mofsl-vs-geojit-financial-benchmarking.streamlit.app) 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](src/financial_benchmarking.py)
 [![Tests](https://img.shields.io/badge/Pytest-Unit%20Tested-0A9EDC?logo=pytest&logoColor=white)](tests/test_financial_benchmarking.py)
 
+> **Live Interactive Dashboard:** [`MOFSL-vs-Geojit-Benchmarking`](https://mofsl-vs-geojit-financial-benchmarking.streamlit.app)  
 ---
 
 ## 1. Overview & Business Problem
