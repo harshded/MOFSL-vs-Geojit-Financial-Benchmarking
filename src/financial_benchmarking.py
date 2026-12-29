@@ -226,6 +226,7 @@ STRATEGIC_RECOMMENDATIONS: List[Dict[str, str]] = [
 # ---------------------------------------------------------------------------
 
 
+# Compute annualized compounding growth (CAGR); higher values signal stronger multi-year scaling (MOFSL 28.55% vs. Geojit 21.38%).
 def compute_cagr(start_value: float, end_value: float, periods: int) -> float:
     """Compute Compound Annual Growth Rate (%) over `periods` compounding intervals."""
     if start_value <= 0 or end_value <= 0:
@@ -235,6 +236,7 @@ def compute_cagr(start_value: float, end_value: float, periods: int) -> float:
     return ((end_value / start_value) ** (1.0 / periods) - 1.0) * 100.0
 
 
+# Compute YoY growth (%) to spot cyclical spikes and bear-market drawdowns (e.g., FY23 MOFSL +9.1% vs. Geojit -10.1%).
 def compute_yoy_growth(values: Sequence[float]) -> List[Optional[float]]:
     """Compute year-over-year percentage growth; index 0 is None."""
     if not values:
@@ -303,6 +305,7 @@ def compute_ols_beta(x: Sequence[float], y: Sequence[float]) -> Tuple[float, flo
     return (alpha, beta, r * r)
 
 
+# Compare Pre-, During-, and Post-Pandemic averages; output confirms a permanent 3.55x (MOFSL) and 1.88x (Geojit) revenue re-rating.
 def compute_regime_summary() -> List[Dict[str, Any]]:
     """Compute reproducible Pre-Pandemic (FY17-19), Pandemic (FY20-21), Post-Pandemic (FY22-24) revenue averages."""
     regimes = [
@@ -332,6 +335,7 @@ def compute_regime_summary() -> List[Dict[str, Any]]:
     return rows
 
 
+# Decompose ROE into ROA x Equity Multiplier; output shows MOFSL uses leverage (3.05x) while Geojit wins on asset efficiency (9.30% ROA).
 def compute_dupont_decomposition() -> List[Dict[str, Any]]:
     """Compute implied Equity Multiplier (ROE / ROA) and capital-structure metrics for FY19-FY24."""
     rows: List[Dict[str, Any]] = []
@@ -358,6 +362,7 @@ def compute_dupont_decomposition() -> List[Dict[str, Any]]:
     return rows
 
 
+# Quantify Nifty 50 return sensitivity (Pearson r, Spearman rho, OLS beta); output confirms strong cyclicality (r = 0.70 / 0.57, beta ~0.60).
 def compute_macro_sensitivity() -> Dict[str, Any]:
     """Compute exact stationary (YoY growth) and level correlations + OLS Nifty beta for both firms."""
     nifty_8 = [float(v) for v in MACRO_SERIES["nifty50_return_pct"]]
@@ -399,6 +404,7 @@ def compute_macro_sensitivity() -> Dict[str, Any]:
     }
 
 
+# Stress-test revenue under a Nifty shock; positive revenue_buffer_cr shows how shifting to recurring fees cushions bear-market drops.
 def simulate_market_cycle_stress_test(
     nifty_return_shock_pct: float,
     recurring_fee_shift_pct: float = 0.0,

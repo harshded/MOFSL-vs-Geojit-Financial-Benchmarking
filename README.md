@@ -10,6 +10,14 @@
 > **Live Interactive Dashboard:** [`MOFSL-vs-Geojit-Benchmarking`](https://mofsl-vs-geojit-financial-benchmarking.streamlit.app)  
 ---
 
+## Executive Impact & Contribution Highlights (CV / LinkedIn Ready)
+
+- **Benchmarked** 8 years (`FY2017–FY2024`) of **CMIE ProwessIQ**, Annual Report, and SEBI/AMFI data for **MOFSL vs. Geojit**, quantifying post-pandemic structural scaling (**28.55% vs. 21.38% FY19–24 CAGR**; `3.55x` vs. `1.88x` average revenue lift).
+- **Audited & Reconciled** two real financial-reporting boundaries (MOFSL FY17 pre-merger standalone break and Geojit FY24 subsidiary PAT transfer) plus stationary vs. level Nifty 50 correlation (`r = 0.70 / 0.57`, OLS $eta pprox 0.60$).
+- **Built** a reproducible Python financial engine, a 5-tab **Streamlit Stress-Test Terminal**, automated `pytest` verification, and an interactive walkthrough notebook ([mofsl_vs_geojit_benchmarking.ipynb](notebooks/mofsl_vs_geojit_benchmarking.ipynb)).
+
+---
+
 ## 1. Overview & Business Problem
 
 Following COVID-19, India's fee-based financial services sector experienced a structural expansion: Mutual Fund AUM grew `2.5x` from **₹21.4 Lakh Cr (FY18)** to **₹53.4 Lakh Cr (FY24)**, and Demat accounts surged from **3.6 Cr (FY19)** to **15.1 Cr (FY24)** (`19.2 Cr` by FY25). Yet fee-based wealth and broking firms remain deeply exposed to equity market cycles and RBI interest-rate regimes.
