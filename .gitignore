@@ -1,0 +1,28 @@
+# Python & Testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Licensed / Raw Data & Academic PII (Never Commit)
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.pptx
+*.docx
+Data/
+research papers/
+Hallticket*
+CERTIFICATE*
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
+.vscode/
