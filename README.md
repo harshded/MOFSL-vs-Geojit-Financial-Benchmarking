@@ -10,7 +10,7 @@
 > **Live Interactive Dashboard:** [`MOFSL-vs-Geojit-Benchmarking`](https://mofsl-vs-geojit-financial-benchmarking.streamlit.app)  
 ---
 
-## Executive Impact & Contribution Highlights (CV / LinkedIn Ready)
+## Executive Impact & Contribution Highlights
 
 - **Benchmarked** 8 years (`FY2017–FY2024`) of **CMIE ProwessIQ**, Annual Report, and SEBI/AMFI data for **MOFSL vs. Geojit**, quantifying post-pandemic structural scaling (**28.55% vs. 21.38% FY19–24 CAGR**; `3.55x` vs. `1.88x` average revenue lift).
 - **Audited & Reconciled** two real financial-reporting boundaries (MOFSL FY17 pre-merger standalone break and Geojit FY24 subsidiary PAT transfer) plus stationary vs. level Nifty 50 correlation (`r = 0.70 / 0.57`, OLS $eta pprox 0.60$).
