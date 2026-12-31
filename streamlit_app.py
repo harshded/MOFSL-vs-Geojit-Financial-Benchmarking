@@ -128,11 +128,55 @@ st.caption(
 )
 
 c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric("MOFSL FY24 Revenue", "₹4,648 Cr", f"{mofsl_cagr:.2f}% CAGR (FY19–24)")
-c2.metric("Geojit FY24 Revenue", "₹753 Cr", f"{geojit_cagr:.2f}% CAGR (FY19–24)")
-c3.metric("FY24 ROE (MOFSL vs. Geojit)", "25.19% vs. 19.74%", "MOFSL +545 bps")
-c4.metric("FY24 ROA (Geojit vs. MOFSL)", "9.30% vs. 8.26%", "Geojit Asset-Light Edge")
-c5.metric("India MF AUM (FY18→FY24)", "₹53.4L Cr", "2.5x Expansion (₹21.4L Cr)")
+c1.metric(
+    "MOFSL FY24 Revenue",
+    "₹4,648 Cr",
+    f"{mofsl_cagr:.2f}% CAGR (FY19–24)",
+    help="FY24 comparable standalone/segment revenue and 5-year compound annual growth rate.",
+)
+c2.metric(
+    "Geojit FY24 Revenue",
+    "₹753 Cr",
+    f"{geojit_cagr:.2f}% CAGR (FY19–24)",
+    help="FY24 comparable revenue and 5-year compound annual growth rate for Geojit.",
+)
+c3.metric(
+    "FY24 ROE (MOFSL vs. Geojit)",
+    "25.19% vs. 19.74%",
+    "MOFSL +545 bps",
+    help="Return on Equity measures profit earned per rupee of shareholder equity.",
+)
+c4.metric(
+    "FY24 ROA (Geojit vs. MOFSL)",
+    "9.30% vs. 8.26%",
+    "Geojit Asset-Light Edge",
+    help="Return on Assets measures profit generated per rupee of total assets—highlighting Geojit's leaner balance sheet.",
+)
+c5.metric(
+    "India MF AUM (FY18→FY24)",
+    "₹53.4L Cr",
+    "2.5x Expansion (₹21.4L Cr)",
+    help="Industry-wide Mutual Fund Assets Under Management tailwind supporting fee-based wealth firms.",
+)
+
+with st.expander("Quick Guide: How to Use This Terminal & Key Concepts Explained", expanded=False):
+    st.markdown(
+        """
+        **How to navigate this terminal:**
+        - **Tab 1 (Scorecard & Peers):** Head-to-head FY24 comparison, 12-peer revenue ranking, governance, and sector tailwinds.
+        - **Tab 2 (Revenue & Margins):** Inspect FY19–FY24 revenue growth, YoY momentum, ROE, ROA, EBITDA margin, EPS, and P/E.
+        - **Tab 3 (Regimes & DuPont):** Compare Pre-COVID vs. Post-COVID averages and see how asset efficiency vs. leverage drives ROE.
+        - **Tab 4 (Macro Sensitivity & Audit):** Review Nifty 50 revenue beta, stationary vs. level correlation checks, and accounting audit notes.
+        - **Tab 5 (Stress-Test Simulator):** Use the **left sidebar sliders** to shock Nifty 50 returns and test recurring-fee downside protection.
+
+        **Key concepts in plain English:**
+        - **CAGR:** Steady annual growth rate over 5 years, smoothing out single-year spikes or dips.
+        - **DuPont (ROE = ROA × Equity Multiplier):** Separates operational efficiency (ROA) from financial leverage (Equity Multiplier).
+        - **OLS Market Beta (β):** Estimates how strongly annual revenue growth reacts to a `1%` move in the Nifty 50.
+        """
+    )
+
+st.divider()
 
 # ---------------------------------------------------------------------------
 # Main Tabs
@@ -150,6 +194,9 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs(
 
 # --- TAB 1: Executive Scorecard & Peer Positioning ---
 with tab1:
+    st.caption(
+        "What this view shows: Side-by-side FY24 financial scorecard, 12-company industry peer scale, corporate governance, and SEBI/AMFI structural growth drivers."
+    )
     col_left, col_right = st.columns([1.15, 1.0])
 
     with col_left:
@@ -211,6 +258,9 @@ with tab1:
 # --- TAB 2: Revenue, PAT & Margins ---
 with tab2:
     st.subheader("Revenue Growth Trajectory & YoY Momentum (FY19–FY24 Clean Post-Merger Window)")
+    st.caption(
+        "What this view shows: Tracks annual revenue, YoY growth swings, and selectable profitability/valuation metrics across the clean post-merger FY19–FY24 window."
+    )
     m_yoy = [round(v, 2) for v in compute_yoy_growth(MOFSL_METRICS["revenue_8yr_cr"])[2:] if v is not None]
     g_yoy = [round(v, 2) for v in compute_yoy_growth(GEOJIT_METRICS["revenue_8yr_cr"])[2:] if v is not None]
 
@@ -332,6 +382,9 @@ with tab2:
 # --- TAB 3: Pandemic Regimes & DuPont ---
 with tab3:
     st.subheader("Structural Scale-Up: Pre-Pandemic vs. Pandemic vs. Post-Pandemic")
+    st.caption(
+        "What this view shows: Compares average revenue and ROE across three market regimes and breaks ROE into ROA × Equity Multiplier (DuPont analysis)."
+    )
     regime_df = pd.DataFrame(compute_regime_summary())
 
     rc1, rc2 = st.columns(2)
@@ -428,12 +481,35 @@ with tab3:
 # --- TAB 4: Macro Sensitivity & Correlation Audit ---
 with tab4:
     st.subheader("Macro-Cycle Sensitivity: Nifty 50 Annual Return vs. Revenue YoY Growth (FY19–FY24)")
+    st.caption(
+        "What this view shows: Quantifies how tightly each brokerage's revenue growth tracks Nifty 50 returns (Pearson r & OLS β) and documents key accounting audit adjustments."
+    )
 
     mc1, mc2, mc3, mc4 = st.columns(4)
-    mc1.metric("MOFSL Pearson r (YoY %)", f"{sens['mofsl']['pearson_yoy_vs_nifty']:.2f}", f"OLS Beta: {sens['mofsl']['ols_beta_to_nifty']:.2f}")
-    mc2.metric("Geojit Pearson r (YoY %)", f"{sens['geojit']['pearson_yoy_vs_nifty']:.2f}", f"OLS Beta: {sens['geojit']['ols_beta_to_nifty']:.2f}")
-    mc3.metric("MOFSL Level r (8-Yr Raw)", f"{sens['mofsl']['pearson_level_vs_nifty_8yr']:.2f}", "Non-stationary level caveat")
-    mc4.metric("Geojit Level r (8-Yr Raw)", f"{sens['geojit']['pearson_level_vs_nifty_8yr']:.2f}", "Non-stationary level caveat")
+    mc1.metric(
+        "MOFSL Pearson r (YoY %)",
+        f"{sens['mofsl']['pearson_yoy_vs_nifty']:.2f}",
+        f"OLS Beta: {sens['mofsl']['ols_beta_to_nifty']:.2f}",
+        help="Stationary correlation between MOFSL's annual revenue growth and Nifty 50 returns; OLS Beta estimates % revenue move per 1% Nifty move.",
+    )
+    mc2.metric(
+        "Geojit Pearson r (YoY %)",
+        f"{sens['geojit']['pearson_yoy_vs_nifty']:.2f}",
+        f"OLS Beta: {sens['geojit']['ols_beta_to_nifty']:.2f}",
+        help="Stationary correlation between Geojit's annual revenue growth and Nifty 50 returns; OLS Beta captures cyclical revenue sensitivity.",
+    )
+    mc3.metric(
+        "MOFSL Level r (8-Yr Raw)",
+        f"{sens['mofsl']['pearson_level_vs_nifty_8yr']:.2f}",
+        "Non-stationary level caveat",
+        help="Raw level correlation across 8 years—inflated by shared upward time trends, shown alongside stationary YoY r for audit transparency.",
+    )
+    mc4.metric(
+        "Geojit Level r (8-Yr Raw)",
+        f"{sens['geojit']['pearson_level_vs_nifty_8yr']:.2f}",
+        "Non-stationary level caveat",
+        help="Raw level correlation across 8 years—inflated by shared upward time trends, shown alongside stationary YoY r for audit transparency.",
+    )
 
     fig_sc = go.Figure()
     nifty_x = sens["nifty_fy19_24_pct"]
@@ -530,10 +606,30 @@ with tab5:
     g_sim = sim["firms"]["Geojit"]
 
     sc1, sc2, sc3, sc4 = st.columns(4)
-    sc1.metric("Nifty 50 Scenario", f"{nifty_shock:+.1f}%", f"Recurring Fee Shift: +{recurring_shift:.0f}%")
-    sc2.metric("MOFSL Projected Revenue", f"₹{m_sim['projected_revenue_stabilized_cr']:,.0f} Cr", f"Buffer vs. Base: ₹{m_sim['revenue_buffer_cr']:+,.1f} Cr")
-    sc3.metric("Geojit Projected Revenue", f"₹{g_sim['projected_revenue_stabilized_cr']:,.0f} Cr", f"Buffer vs. Base: ₹{g_sim['revenue_buffer_cr']:+,.1f} Cr")
-    sc4.metric("Beta Dampening Factor", f"{sim['beta_dampener']:.2f}x", "Lower cyclical sensitivity")
+    sc1.metric(
+        "Nifty 50 Scenario",
+        f"{nifty_shock:+.1f}%",
+        f"Recurring Fee Shift: +{recurring_shift:.0f}%",
+        help="Active equity-market shock and recurring fee-mix shift selected in the sidebar stress-test controls.",
+    )
+    sc2.metric(
+        "MOFSL Projected Revenue",
+        f"₹{m_sim['projected_revenue_stabilized_cr']:,.0f} Cr",
+        f"Buffer vs. Base: ₹{m_sim['revenue_buffer_cr']:+,.1f} Cr",
+        help="Projected MOFSL revenue after applying the Nifty shock and recurring-fee stabilization buffer.",
+    )
+    sc3.metric(
+        "Geojit Projected Revenue",
+        f"₹{g_sim['projected_revenue_stabilized_cr']:,.0f} Cr",
+        f"Buffer vs. Base: ₹{g_sim['revenue_buffer_cr']:+,.1f} Cr",
+        help="Projected Geojit revenue after applying the Nifty shock and recurring-fee stabilization buffer.",
+    )
+    sc4.metric(
+        "Beta Dampening Factor",
+        f"{sim['beta_dampener']:.2f}x",
+        "Lower cyclical sensitivity",
+        help="Multiplier showing how much shifting toward recurring wealth/PMS fees reduces equity-cycle revenue volatility.",
+    )
 
     fig_sim = go.Figure()
     firms = ["MOFSL", "Geojit"]
